@@ -1,0 +1,696 @@
+.agent {
+  padding-top: 2rem;
+  animation: pageSlideIn 0.6s ease-out;
+}
+
+.agent-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+  color: white;
+  padding: 4rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: agentHeroSlide 1s ease-out;
+}
+
+@keyframes agentHeroSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.agent-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="25" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1.5" fill="rgba(255,255,255,0.08)"/></svg>');
+  background-size: 60px 60px;
+  animation: agentPatternMove 25s ease-in-out infinite;
+  opacity: 0.5;
+}
+
+@keyframes agentPatternMove {
+  0%, 100% { transform: translateX(0) translateY(0) rotate(0deg); }
+  33% { transform: translateX(-30px) translateY(20px) rotate(120deg); }
+  66% { transform: translateX(30px) translateY(-20px) rotate(240deg); }
+}
+
+.agent-hero .section-title {
+  animation: agentTitleSlide 1.2s ease-out 0.3s both;
+}
+
+@keyframes agentTitleSlide {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.agent-hero .section-subtitle {
+  animation: agentSubtitleFade 1.5s ease-out 0.6s both;
+}
+
+@keyframes agentSubtitleFade {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.benefits {
+  padding: 6rem 0;
+  background: #f8fafc;
+  animation: benefitsSlideIn 1s ease-out;
+}
+
+@keyframes benefitsSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  animation: benefitsGridSlide 1s ease-out 0.4s both;
+}
+
+@keyframes benefitsGridSlide {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.benefit-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-top: 3px solid #f59e0b;
+  animation: cardSlideUp 0.6s ease-out;
+  animation-fill-mode: both;
+  transform: translateY(30px);
+}
+
+.benefit-card:nth-child(1) { animation-delay: 0.1s; }
+.benefit-card:nth-child(2) { animation-delay: 0.2s; }
+.benefit-card:nth-child(3) { animation-delay: 0.3s; }
+.benefit-card:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes cardSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.9) rotateY(10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateY(0deg);
+  }
+}
+
+.benefit-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+.benefit-card:nth-child(2) {
+  border-top-color: #10b981;
+}
+
+.benefit-card:nth-child(3) {
+  border-top-color: #f59e0b;
+}
+
+.benefit-card:nth-child(4) {
+  border-top-color: #8b5cf6;
+}
+
+.benefit-icon {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  color: white;
+  animation: benefitIconSpin 4s ease-in-out infinite;
+}
+
+@keyframes benefitIconSpin {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(90deg) scale(1.1); }
+  50% { transform: rotate(180deg) scale(1); }
+  75% { transform: rotate(270deg) scale(1.1); }
+}
+
+.benefit-card:nth-child(2) .benefit-icon {
+  background: linear-gradient(135deg, #34d399, #10b981);
+}
+
+.benefit-card:nth-child(3) .benefit-icon {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+}
+
+.benefit-card:nth-child(4) .benefit-icon {
+  background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+}
+
+.benefit-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 1rem;
+  animation: benefitTitleSlide 1s ease-out 0.3s both;
+}
+
+@keyframes benefitTitleSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.benefit-description {
+  color: #64748b;
+  line-height: 1.6;
+  animation: benefitDescriptionFade 1s ease-out 0.5s both;
+}
+
+@keyframes benefitDescriptionFade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.agent-content {
+  padding: 6rem 0;
+  background: white;
+  animation: agentContentSlide 1s ease-out;
+}
+
+@keyframes agentContentSlide {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.agent-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+  animation: agentGridSlide 1s ease-out 0.3s both;
+}
+
+@keyframes agentGridSlide {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.requirements {
+  background: #f8fafc;
+  padding: 2.5rem;
+  border-radius: 16px;
+  border-left: 4px solid #1e40af;
+  animation: requirementsSlideLeft 1s ease-out 0.5s both;
+}
+
+@keyframes requirementsSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.requirements-list {
+  list-style: none;
+}
+
+.requirement-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  color: #4b5563;
+  padding: 0.5rem 0;
+  animation: requirementItemSlide 0.6s ease-out;
+  animation-fill-mode: both;
+}
+
+.requirement-item:nth-child(1) { animation-delay: 0.1s; }
+.requirement-item:nth-child(2) { animation-delay: 0.2s; }
+.requirement-item:nth-child(3) { animation-delay: 0.3s; }
+.requirement-item:nth-child(4) { animation-delay: 0.4s; }
+.requirement-item:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes requirementItemSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.requirement-item svg {
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+.application-form {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(226, 232, 240, 0.5);
+  animation: formSlideRight 1s ease-out 0.5s both;
+}
+
+@keyframes formSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.form-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #f59e0b;
+  margin-bottom: 2rem;
+  text-align: center;
+  animation: formTitleGlow 2s ease-in-out infinite;
+}
+
+@keyframes formTitleGlow {
+  0%, 100% { 
+    text-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+  }
+  50% { 
+    text-shadow: 0 0 30px rgba(245, 158, 11, 0.6);
+  }
+}
+
+.agent-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: formFieldsSlide 1s ease-out 0.3s both;
+}
+
+@keyframes formFieldsSlide {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-input,
+.form-textarea {
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: white;
+  animation: inputSlideIn 0.6s ease-out;
+  animation-fill-mode: both;
+}
+
+.form-group:nth-child(1) .form-input { animation-delay: 0.1s; }
+.form-group:nth-child(2) .form-input { animation-delay: 0.2s; }
+.form-group:nth-child(3) .form-input { animation-delay: 0.3s; }
+.form-group:nth-child(4) .form-input { animation-delay: 0.4s; }
+.form-group:nth-child(5) .form-input { animation-delay: 0.5s; }
+.form-group:nth-child(6) .form-textarea { animation-delay: 0.6s; }
+
+@keyframes inputSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.submit-button {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  animation: submitButtonBounce 1s ease-out 0.8s both;
+}
+
+@keyframes submitButtonBounce {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+}
+
+.process {
+  padding: 6rem 0;
+  background: #f8fafc;
+  animation: processSlideIn 1s ease-out;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  animation: processStepsSlide 1s ease-out 0.3s both;
+}
+
+@keyframes processStepsSlide {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.process-step {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  position: relative;
+  animation: stepCardSlide 0.8s ease-out;
+  animation-fill-mode: both;
+}
+
+.process-step:nth-child(1) { animation-delay: 0.1s; }
+.process-step:nth-child(2) { animation-delay: 0.2s; }
+.process-step:nth-child(3) { animation-delay: 0.3s; }
+.process-step:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes stepCardSlide {
+  from {
+    opacity: 0;
+    transform: translateY(50px) rotateX(15deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+
+.step-number {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 auto 1.5rem;
+  animation: stepNumberPulse 2s ease-in-out infinite;
+}
+
+@keyframes stepNumberPulse {
+  0%, 100% { 
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+  }
+  50% { 
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.6);
+  }
+}
+
+.step-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 1rem;
+  animation: stepTitleSlide 1s ease-out 0.3s both;
+}
+
+@keyframes stepTitleSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.step-description {
+  color: #64748b;
+  line-height: 1.6;
+  animation: stepDescriptionFade 1s ease-out 0.5s both;
+}
+
+@keyframes stepDescriptionFade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.agent-contact {
+  background: linear-gradient(135deg, #1e293b, #334155);
+  color: white;
+  padding: 4rem 0;
+  animation: contactSlideIn 1s ease-out;
+}
+
+.contact-info {
+  text-align: center;
+  animation: contactInfoSlide 1s ease-out 0.3s both;
+}
+
+@keyframes contactInfoSlide {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contact-info h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  animation: contactTitleGlow 2s ease-in-out infinite;
+}
+
+@keyframes contactTitleGlow {
+  0%, 100% { 
+    text-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+  }
+  50% { 
+    text-shadow: 0 0 25px rgba(251, 191, 36, 0.7);
+  }
+}
+
+.contact-info p {
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  animation: contactTextSlide 1s ease-out 0.5s both;
+}
+
+@keyframes contactTextSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 0.9;
+    transform: translateY(0);
+  }
+}
+
+.contact-details {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  animation: contactDetailsSlide 1s ease-out 0.7s both;
+}
+
+@keyframes contactDetailsSlide {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contact-link {
+  color: #fbbf24;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  animation: linkPulse 3s ease-in-out infinite;
+}
+
+@keyframes linkPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.contact-link:hover {
+  color: white;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .agent-hero {
+    padding: 3rem 0;
+  }
+
+  .benefits {
+    padding: 4rem 0;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .agent-content {
+    padding: 4rem 0;
+  }
+
+  .agent-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .process {
+    padding: 4rem 0;
+  }
+
+  .process-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-details {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
